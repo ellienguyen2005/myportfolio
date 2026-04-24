@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-pristine-white: #ffffff;
+  --color-pearl: #f8f9fa;
+  --color-navy-blue: #0a192f;
+  --color-social-pink: #ff8da1; /* Soft, aesthetic pink instead of harsh red */
+  
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+}
+
+:root {
+  --background: var(--color-pristine-white);
+  --foreground: var(--color-navy-blue);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: var(--color-navy-blue);
+    --foreground: var(--color-pristine-white);
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Custom Utilities for glassmorphism etc */
+@layer utilities {
+  .glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/20 shadow-[0_4px_30px_rgba(0,0,0,0.1)];
+  }
+}
